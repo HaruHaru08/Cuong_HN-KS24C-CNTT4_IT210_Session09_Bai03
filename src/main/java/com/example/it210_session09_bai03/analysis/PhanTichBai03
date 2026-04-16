@@ -1,0 +1,29 @@
+1. Chọn công cụ lưu trữ: Cookie
+Tại sao chọn Cookie? * Tính bền vững (Persistence): Cookie có thuộc tính Max-Age
+hoặc Expires. Khi thiết lập 30 ngày, trình duyệt sẽ lưu nó xuống ổ cứng. Ngay cả
+khi tắt máy, cookie vẫn tồn tại.
+
+Tự động: Cookie được trình duyệt tự động đính kèm vào mọi Request gửi lên Server,
+giúp Server biết ngay Theme cần hiển thị mà không cần User đăng nhập lại.
+
+Tại sao KHÔNG chọn Session?
+
+Vòng đời ngắn: Session thường lưu trên RAM của Server và kết thúc ngay khi User đóng
+trình duyệt (Session Cookie). Nó không thể đáp ứng yêu cầu "nhớ 30 ngày".
+
+2. Phân tích bảo mật & Chống XSS
+Lỗ hổng XSS: Nếu Hacker chèn được một đoạn mã JavaScript độc hại vào trang web của bạn,
+chúng có thể dùng lệnh document.cookie để lấy toàn bộ dữ liệu cookie của người dùng
+(bao gồm cả Session ID hoặc thông tin cá nhân) và gửi về server của chúng.
+
+Cơ chế bảo vệ:
+
+HttpOnly: Đây là lá chắn quan trọng nhất. Khi bật flag này, JavaScript (document.cookie)
+không thể truy cập vào cookie này. Chỉ có HTTP Request mới mang theo nó. Điều này triệt tiêu
+khả năng đánh cắp cookie qua XSS.
+
+Secure: Chỉ cho phép gửi cookie qua kết nối mã hóa HTTPS. Tránh việc bị đánh chặn dữ liệu
+ trên đường truyền (Man-in-the-middle).
+
+SameSite (Lax/Strict): Ngăn chặn tấn công CSRF bằng cách hạn chế việc gửi cookie khi
+chuyển hướng từ các trang web bên ngoài.
